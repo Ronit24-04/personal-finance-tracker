@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import Header from "../components/Header";
 import Cards from "../components/Cards";
-import { Modal } from "antd";
 import AddExpenseModal from "../components/Modals/addExpense";
 import AddIncomeModal from "../components/Modals/addIncome";
 import { toast } from "react-toastify";
@@ -68,11 +67,7 @@ function Dashboard() {
     }
   }
 
-  useEffect(() => {
-    calculateBalance();
-  }, [transactions]);
-
-  const calculateBalance = () => {
+  const calculateBalance = useCallback(() => {
     let incomeTotal = 0;
     let expensesTotal = 0;
 
@@ -87,13 +82,13 @@ function Dashboard() {
     setIncome(incomeTotal);
     setExpenses(expensesTotal);
     setTotalBalance(incomeTotal - expensesTotal);
-  };
+  }, [transactions]);
 
   useEffect(() => {
-    fetchTransactions();
-  }, [user]);
+    calculateBalance();
+  }, [calculateBalance]);
 
-  async function fetchTransactions() {
+  const fetchTransactions = useCallback(async () => {
     setLoading(true);
     if (user) {
       const q = query(collection(db, `users/${user.uid}/transactions`));
@@ -108,7 +103,11 @@ function Dashboard() {
       toast.success("Transactions Fetched!");
     }
     setLoading(false);
-  }
+  }, [user]);
+
+  useEffect(() => {
+    fetchTransactions();
+  }, [fetchTransactions]);
 
   let sortedTransactions = transactions.sort((a, b) => {
     return new Date(a.date) - new Date(b.date);
@@ -128,7 +127,7 @@ function Dashboard() {
             showExpenseModal={showExpenseModal}
             showIncomeModal={showIncomeModal}
           />
-          {transactions && transactions.length != 0 ? (
+          {transactions && transactions.length !== 0 ? (
             <ChartComponent sortedTransactions={sortedTransactions} />
           ) : (
             <NoTransactions />

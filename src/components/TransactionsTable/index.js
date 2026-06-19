@@ -33,11 +33,13 @@ function TransactionsTable({ transactions }) {
   });
 
   // Placeholder functions for CSV actions
+  // eslint-disable-next-line no-unused-vars
   const exportToCsv = () => {
     console.log("Export to CSV clicked");
     // TODO: implement CSV export logic
   };
 
+  // eslint-disable-next-line no-unused-vars
   const importFromCsv = (e) => {
     console.log("Import from CSV clicked", e.target.files[0]);
     // TODO: implement CSV import logic

@@ -58,7 +58,6 @@ function SignupSigninComponent() {
     if (email !== "" && password !== "") {
       signInWithEmailAndPassword(auth, email, password)
         .then((userCredential) => {
-          const user = userCredential.user;
           toast.success("User has Logged In!");
           setLoading(false);
           navigate("/dashboard");
@@ -105,8 +104,6 @@ function SignupSigninComponent() {
     try {
       signInWithPopup(auth, provider)
         .then((result) => {
-          const credential = GoogleAuthProvider.credentialFromResult(result);
-          const token = credential.accessToken;
           const user = result.user;
           console.log("User>>>", user);
           createDoc(user);

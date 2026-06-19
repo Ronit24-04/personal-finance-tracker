@@ -1,11 +1,10 @@
-import React, { useEffect, useEffectEvent, useInsertionEffect } from "react";
+import React, { useEffect } from "react";
 import "./styles.css";
 import { auth } from "../../firebase";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { toast } from "react-toastify";
-import { Flex } from "antd";
 import userImg from "../../assets/user.svg";
 
 function Header() {
@@ -16,7 +15,7 @@ function Header() {
     if (user) {
       navigate("/dashboard");
     }
-  }, [user, loading]);
+  }, [user, loading, navigate]);
 
   function logoutfunc() {
     try {
@@ -41,6 +40,7 @@ function Header() {
           <img
             src={user.photoURL ? user.photoURL : userImg}
             style={{ borderRadius: "50%", height: "1.5rem", width: "1.5rem" }}
+            alt={user.displayName ? user.displayName : "User avatar"}
           />
           <p className="logo Link" onClick={logoutfunc}>
             Logout
